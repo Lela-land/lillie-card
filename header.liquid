@@ -1,0 +1,103 @@
+{% comment %} path: sections/header.liquid {% endcomment %}
+{% comment %}
+  Header section with navigation, search, and cart
+{% endcomment %}
+
+<header class="header" data-section-id="{{ section.id }}" data-section-type="header">
+  <div class="header__container">
+    <div class="header__logo">
+      <a href="{{ routes.root_url }}" class="header__logo-link">
+        {% if section.settings.logo != blank %}
+          {{ section.settings.logo | image_url: width: 200 | image_tag: alt: shop.name, class: 'header__logo-image' }}
+        {% else %}
+          <span class="header__logo-text">{{ shop.name }}</span>
+        {% endif %}
+      </a>
+    </div>
+
+    <nav class="header__nav" role="navigation">
+      <ul class="header__nav-list">
+        <li class="header__nav-item">
+          <a href="{{ routes.collections_url }}" class="header__nav-link">{{ 'header.navigation.collections' | t }}</a>
+        </li>
+        <li class="header__nav-item header__nav-item--has-dropdown">
+          <a href="#" class="header__nav-link">{{ 'header.navigation.pokemon' | t }}</a>
+          <ul class="header__nav-dropdown">
+            <li><a href="/collections/pokemon-cards">{{ 'header.navigation.pokemon_cards' | t }}</a></li>
+            <li><a href="/collections/pokemon-figures">{{ 'header.navigation.pokemon_figures' | t }}</a></li>
+            <li><a href="/collections/pokemon-accessories">{{ 'header.navigation.pokemon_accessories' | t }}</a></li>
+          </ul>
+        </li>
+        <li class="header__nav-item header__nav-item--has-dropdown">
+          <a href="#" class="header__nav-link">{{ 'header.navigation.other_games' | t }}</a>
+          <ul class="header__nav-dropdown">
+            <li><a href="/collections/one-piece">{{ 'header.navigation.one_piece' | t }}</a></li>
+            <li><a href="/collections/lorcana">{{ 'header.navigation.lorcana' | t }}</a></li>
+            <li><a href="/collections/yu-gi-oh">{{ 'header.navigation.yu_gi_oh' | t }}</a></li>
+            <li><a href="/collections/dragon-ball">{{ 'header.navigation.dragon_ball' | t }}</a></li>
+            <li><a href="/collections/digimon">{{ 'header.navigation.digimon' | t }}</a></li>
+            <li><a href="/collections/weiss-schwarz">{{ 'header.navigation.weiss_schwarz' | t }}</a></li>
+          </ul>
+        </li>
+        <li class="header__nav-item">
+          <a href="/pages/about" class="header__nav-link">{{ 'header.navigation.about' | t }}</a>
+        </li>
+        <li class="header__nav-item">
+          <a href="/pages/contact" class="header__nav-link">{{ 'header.navigation.contact' | t }}</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <form action="{{ routes.search_url }}" method="get" class="header__search-form" role="search">
+        <input type="search" name="q" placeholder="{{ 'header.search.placeholder' | t }}" class="header__search-input">
+        <button type="submit" class="header__search-button" aria-label="{{ 'header.search.submit' | t }}">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" class="header__search-icon">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4.35-4.35M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+          </svg>
+        </button>
+      </form>
+
+      <a href="{{ routes.account_login_url }}" class="header__account-link" aria-label="{{ 'header.account.title' | t }}">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" class="header__icon">
+          <circle cx="10" cy="6.5" r="2.75" stroke="currentColor" stroke-width="var(--icon-stroke-width)" />
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+            stroke-width="var(--icon-stroke-width)"
+            d="m5.172 14.591-.437.786a.588.588 0 0 0 .514.873h9.502a.588.588 0 0 0 .514-.873l-.437-.786a5.523 5.523 0 0 0-9.656 0" />
+        </svg>
+      </a>
+
+      <a href="{{ routes.cart_url }}" class="header__cart-link" aria-label="{{ 'header.cart.title' | t }}">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" class="header__icon">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+            stroke-width="var(--icon-stroke-width)"
+            d="M3.392 6.875h13.216v8.016c0 .567-.224 1.112-.624 1.513-.4.402-.941.627-1.506.627H5.522a2.13 2.13 0 0 1-1.506-.627 2.15 2.15 0 0 1-.624-1.513zM8.818 2.969h2.333c.618 0 1.211.247 1.649.686a2.35 2.35 0 0 1 .683 1.658v1.562H6.486V5.313c0-.622.246-1.218.683-1.658a2.33 2.33 0 0 1 1.65-.686" />
+        </svg>
+        <span class="header__cart-count" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 250,
+      "step": 10,
+      "default": 100,
+      "unit": "px",
+      "label": "Logo width"
+    }
+  ]
+}
+{% endschema %}

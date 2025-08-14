@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_sticky_info": true,
+        "show_vendor": false,
+        "show_sku": false,
+        "show_rating": true,
+        "enable_sticky_add_to_cart": true
+      }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Related products",
+        "products_to_show": 4,
+        "show_vendor": false,
+        "show_rating": true,
+        "show_secondary_image": true,
+        "columns_desktop": 4,
+        "columns_mobile": 2
+      }
+    }
+  },
+  "order": ["main", "related"]
+}

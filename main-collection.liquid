@@ -1,0 +1,171 @@
+{% comment %}
+  Main collection section with filters and product grid
+{% endcomment %}
+
+<div class="collection-page" data-section-id="{{ section.id }}" data-section-type="main-collection">
+  <div class="collection-page__container">
+    <header class="collection-page__header">
+      <h1 class="collection-page__title">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <div class="collection-page__description">{{ collection.description }}</div>
+      {% endif %}
+    </header>
+
+    <div class="collection-page__content">
+      {% if section.settings.enable_filtering %}
+        <aside class="collection-page__filters">
+          {% render 'filters', collection: collection %}
+        </aside>
+      {% endif %}
+
+      <main class="collection-page__main">
+        <div class="collection-page__toolbar">
+          <div class="collection-page__results">
+            <p>{{ 'collection.results_count' | t: count: collection.products_count }}</p>
+          </div>
+
+          {% if section.settings.enable_sorting %}
+            <div class="collection-page__sort">
+              <label for="SortBy" class="collection-page__sort-label">{{ 'collection.sort_by' | t }}</label>
+              <select name="sort_by" id="SortBy" class="collection-page__sort-select">
+                <option value="manual"{% if collection.sort_by == 'manual' %} selected{% endif %}>{{ 'collection.sort.manual' | t }}</option>
+                <option value="best-selling"{% if collection.sort_by == 'best-selling' %} selected{% endif %}>{{ 'collection.sort.best_selling' | t }}</option>
+                <option value="title-ascending"{% if collection.sort_by == 'title-ascending' %} selected{% endif %}>{{ 'collection.sort.title_ascending' | t }}</option>
+                <option value="title-descending"{% if collection.sort_by == 'title-descending' %} selected{% endif %}>{{ 'collection.sort.title_descending' | t }}</option>
+                <option value="price-ascending"{% if collection.sort_by == 'price-ascending' %} selected{% endif %}>{{ 'collection.sort.price_ascending' | t }}</option>
+                <option value="price-descending"{% if collection.sort_by == 'price-descending' %} selected{% endif %}>{{ 'collection.sort.price_descending' | t }}</option>
+                <option value="created-ascending"{% if collection.sort_by == 'created-ascending' %} selected{% endif %}>{{ 'collection.sort.created_ascending' | t }}</option>
+                <option value="created-descending"{% if collection.sort_by == 'created-descending' %} selected{% endif %}>{{ 'collection.sort.created_descending' | t }}</option>
+              </select>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if collection.products.size > 0 %}
+          <div class="collection-page__grid" data-products-grid>
+            {% for product in collection.products %}
+              <div class="collection-page__product">
+                {% render 'product-card', product: product %}
+              </div>
+            {% endfor %}
+          </div>
+
+          {% if paginate.pages > 1 %}
+            {% render 'pagination', paginate: paginate %}
+          {% endif %}
+        {% else %}
+          <div class="collection-page__empty">
+            <p>{{ 'collection.no_products' | t }}</p>
+          </div>
+        {% endif %}
+      </main>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24,
+      "label": "Products per page"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        }
+      ],
+      "default": "adapt",
+      "label": "Image ratio"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": true,
+      "label": "Show second image on hover"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "Show product vendor"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": true,
+      "label": "Show product rating"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_add",
+      "default": true,
+      "label": "Enable quick add to cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "Enable filtering"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        }
+      ],
+      "default": "horizontal",
+      "label": "Filter layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "Enable sorting"
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "label": "Columns on mobile"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,159 @@
+{
+  "404": {
+    "title": "404",
+    "not_found": "Page not found.",
+    "back_to_shopping": "Back to shopping"
+  },
+  "blog": {
+    "article_comments": "Comments",
+    "article_metadata_html": "{{ date }} by {{ author }}",
+    "comment_form_body": "Comment",
+    "comment_form_email": "Email",
+    "comment_form_name": "Name",
+    "comment_form_submit": "Post",
+    "comment_form_title": "Add a comment"
+  },
+  "cart": {
+    "checkout": "Checkout",
+    "title": "Cart",
+    "update": "Update",
+    "remove": "Remove"
+  },
+  "customers": {
+    "login": {
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "title": "Login"
+    }
+  },
+  "collections": {
+    "title": "Collections",
+    "results_count": "{{ count }} products",
+    "no_products": "No products found in this collection",
+    "product_count": "{{ count }} products"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Add to Apple Wallet",
+    "card": "Gift card",
+    "expired": "This gift card has expired",
+    "expires_on": "Expires on {{ expires_on }}",
+    "use_at_checkout": "Use this gift card at checkout"
+  },
+  "password": {
+    "title": "This shop is private",
+    "password": "Password",
+    "enter": "Enter"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search articles, pages, or products",
+    "submit": "Search",
+    "no_results_html": "No results found for {{ terms }}",
+    "results_for_html": "{{ count }} results found for {{ terms }}"
+  },
+  "header": {
+    "navigation": {
+      "collections": "Collections",
+      "pokemon": "Pokemon",
+      "pokemon_cards": "Pokemon Cards",
+      "pokemon_figures": "Pokemon Figures",
+      "pokemon_accessories": "Pokemon Accessories",
+      "other_games": "Other Games",
+      "one_piece": "One Piece",
+      "lorcana": "Lorcana",
+      "yu_gi_oh": "Yu-Gi-Oh!",
+      "dragon_ball": "Dragon Ball",
+      "digimon": "Digimon",
+      "weiss_schwarz": "Weiss Schwarz",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "search": {
+      "placeholder": "Search Pokemon cards...",
+      "submit": "Search"
+    },
+    "account": {
+      "title": "Account"
+    },
+    "cart": {
+      "title": "Cart"
+    }
+  },
+  "footer": {
+    "store_info": {
+      "title": "Store Information"
+    },
+    "customer_service": {
+      "title": "Customer Service",
+      "contact": "Contact Us",
+      "shipping": "Shipping Info",
+      "returns": "Returns & Exchanges",
+      "faq": "FAQ"
+    },
+    "policies": {
+      "title": "Policies",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "refund": "Refund Policy"
+    },
+    "newsletter": {
+      "title": "Newsletter",
+      "description": "Stay updated with the latest Pokemon releases and exclusive offers!",
+      "placeholder": "Enter your email",
+      "subscribe": "Subscribe"
+    },
+    "copyright": {
+      "all_rights_reserved": "All rights reserved."
+    }
+  },
+  "collection": {
+    "sort_by": "Sort by",
+    "sort": {
+      "manual": "Featured",
+      "best_selling": "Best Selling",
+      "title_ascending": "Alphabetically, A-Z",
+      "title_descending": "Alphabetically, Z-A",
+      "price_ascending": "Price, low to high",
+      "price_descending": "Price, high to low",
+      "created_ascending": "Date, old to new",
+      "created_descending": "Date, new to old"
+    }
+  },
+  "product": {
+    "add_to_cart": "Add to Cart",
+    "sold_out": "Sold Out",
+    "quick_add": "Quick Add",
+    "quantity": {
+      "label": "Quantity"
+    },
+    "price": {
+      "save": "Save {{ amount }}",
+      "tax_included": "Tax included",
+      "tax_excluded": "Tax excluded"
+    },
+    "badge": {
+      "sale": "Sale",
+      "sold_out": "Sold Out"
+    },
+    "release_year": "Release Year",
+    "language": "Language",
+    "no_image": "No image available"
+  },
+  "filters": {
+    "apply": "Apply Filters",
+    "clear": "Clear All",
+    "release_year": {
+      "all": "All Years"
+    },
+    "language": {
+      "all": "All Languages"
+    }
+  },
+  "pagination": {
+    "navigation": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "showing": "Showing {{ from }}-{{ to }} of {{ total }} results"
+  }
+}

@@ -1,0 +1,31 @@
+{% comment %}
+  Price snippet supporting tax-inclusive/exclusive and multiple currencies
+{% endcomment %}
+
+<div class="price" data-price>
+  {% if product.compare_at_price > product.price %}
+    <span class="price__regular price__regular--sale">
+      {{ product.price | money }}
+    </span>
+    <span class="price__compare">
+      {{ product.compare_at_price | money }}
+    </span>
+    <span class="price__savings">
+      {{ 'product.price.save' | t: amount: product.compare_at_price | minus: product.price | money }}
+    </span>
+  {% else %}
+    <span class="price__regular">
+      {{ product.price | money }}
+    </span>
+  {% endif %}
+
+  {% if settings.show_taxes_included %}
+    <span class="price__tax-note">
+      {% if cart.taxes_included %}
+        {{ 'product.price.tax_included' | t }}
+      {% else %}
+        {{ 'product.price.tax_excluded' | t }}
+      {% endif %}
+    </span>
+  {% endif %}
+</div>

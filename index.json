@@ -1,0 +1,49 @@
+{
+  "sections": {
+    "promos": {
+      "type": "promotions",
+      "settings": {
+        "heading": "Featured this week",
+        "subheading": "",
+        "layout": "grid",
+        "columns_desktop": 2,
+        "columns_mobile": 1
+      },
+      "blocks": {
+        "promo1": {
+          "type": "promotion",
+          "settings": {
+            "image": null,
+            "heading": "Pokemon",
+            "text": "<p>Latest sets & deals</p>",
+            "button_label": "Shop now",
+            "button_link": "/collections/pokemon"
+          }
+        },
+        "promo2": {
+          "type": "promotion",
+          "settings": {
+            "image": null,
+            "heading": "One Piece",
+            "text": "<p>Hot picks</p>",
+            "button_label": "Explore",
+            "button_link": "/collections/one-piece"
+          }
+        }
+      },
+      "block_order": ["promo1", "promo2"]
+    },
+    "featured_collection": {
+      "type": "featured-collections",
+      "settings": {
+        "heading": "New arrivals",
+        "collections_to_show": 8,
+        "show_collection_image": true,
+        "show_collection_description": false,
+        "columns_desktop": 4,
+        "columns_mobile": 2
+      }
+    }
+  },
+  "order": ["promos", "featured_collection"]
+}

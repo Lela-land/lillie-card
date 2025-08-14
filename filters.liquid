@@ -1,0 +1,91 @@
+{% comment %}
+  Collection filters snippet supporting price, attributes, and metafields
+{% endcomment %}
+
+<div class="filters" data-filters>
+  <form class="filters__form" data-filter-form>
+    {% for filter in collection.filters %}
+      <div class="filters__group" data-filter-group="{{ filter.param_name }}">
+        <details class="filters__details"{% if filter.active_values.size > 0 %} open{% endif %}>
+          <summary class="filters__summary">
+            <span class="filters__label">{{ filter.label }}</span>
+            {% if filter.active_values.size > 0 %}
+              <span class="filters__count">({{ filter.active_values.size }})</span>
+            {% endif %}
+          </summary>
+
+          <div class="filters__content">
+            {% case filter.type %}
+              {% when 'boolean' or 'list' %}
+                <ul class="filters__list">
+                  {% for value in filter.values %}
+                    <li class="filters__item">
+                      <label class="filters__checkbox">
+                        <input type="checkbox"
+                               name="{{ value.param_name }}"
+                               value="{{ value.value }}"
+                               {% if value.active %}checked{% endif %}
+                               class="filters__input">
+                        <span class="filters__checkbox-custom"></span>
+                        <span class="filters__text">{{ value.label }}</span>
+                        <span class="filters__count">({{ value.count }})</span>
+                      </label>
+                    </li>
+                  {% endfor %}
+                </ul>
+
+              {% when 'price_range' %}
+                <div class="filters__price-range">
+                  <div class="filters__price-inputs">
+                    <input type="number"
+                           name="{{ filter.min_value.param_name }}"
+                           value="{{ filter.min_value.value }}"
+                           placeholder="{{ filter.min_value.placeholder }}"
+                           class="filters__price-input"
+                           min="0">
+                    <span class="filters__price-separator">-</span>
+                    <input type="number"
+                           name="{{ filter.max_value.param_name }}"
+                           value="{{ filter.max_value.value }}"
+                           placeholder="{{ filter.max_value.placeholder }}"
+                           class="filters__price-input"
+                           min="0">
+                  </div>
+                </div>
+
+              {% when 'metafield' %}
+                {% if filter.param_name == 'release_year' %}
+                  <div class="filters__metafield">
+                    <select name="{{ filter.param_name }}" class="filters__select">
+                      <option value="">{{ 'filters.release_year.all' | t }}</option>
+                      {% for value in filter.values %}
+                        <option value="{{ value.value }}"{% if value.active %} selected{% endif %}>
+                          {{ value.label }} ({{ value.count }})
+                        </option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                {% elsif filter.param_name == 'language' %}
+                  <div class="filters__metafield">
+                    <select name="{{ filter.param_name }}" class="filters__select">
+                      <option value="">{{ 'filters.language.all' | t }}</option>
+                      {% for value in filter.values %}
+                        <option value="{{ value.value }}"{% if value.active %} selected{% endif %}>
+                          {{ value.label }} ({{ value.count }})
+                        </option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                {% endif %}
+            {% endcase %}
+          </div>
+        </details>
+      </div>
+    {% endfor %}
+
+    <div class="filters__actions">
+      <button type="submit" class="filters__apply-button">{{ 'filters.apply' | t }}</button>
+      <a href="{{ collection.url }}" class="filters__clear-button">{{ 'filters.clear' | t }}</a>
+    </div>
+  </form>
+</div>

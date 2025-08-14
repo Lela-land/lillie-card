@@ -1,0 +1,95 @@
+{% comment %}
+  Footer section with store info, policies, and social media
+{% endcomment %}
+
+<footer class="footer" data-section-id="{{ section.id }}" data-section-type="footer">
+  <div class="footer__container">
+    <div class="footer__content">
+      <div class="footer__section">
+        <h3 class="footer__heading">{{ 'footer.store_info.title' | t }}</h3>
+        <div class="footer__store-info">
+          <p>{{ shop.name }}</p>
+          {% if shop.address %}
+            <p>{{ shop.address.street }}</p>
+            <p>{{ shop.address.city }}, {{ shop.address.province }} {{ shop.address.zip }}</p>
+            <p>{{ shop.address.country }}</p>
+          {% endif %}
+          {% if shop.phone %}
+            <p><a href="tel:{{ shop.phone }}">{{ shop.phone }}</a></p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="footer__section">
+        <h3 class="footer__heading">{{ 'footer.customer_service.title' | t }}</h3>
+        <ul class="footer__links">
+          <li><a href="/pages/contact">{{ 'footer.customer_service.contact' | t }}</a></li>
+          <li><a href="/pages/shipping">{{ 'footer.customer_service.shipping' | t }}</a></li>
+          <li><a href="/pages/returns">{{ 'footer.customer_service.returns' | t }}</a></li>
+          <li><a href="/pages/faq">{{ 'footer.customer_service.faq' | t }}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__section">
+        <h3 class="footer__heading">{{ 'footer.policies.title' | t }}</h3>
+        <ul class="footer__links">
+          <li><a href="/pages/privacy-policy">{{ 'footer.policies.privacy' | t }}</a></li>
+          <li><a href="/pages/terms-of-service">{{ 'footer.policies.terms' | t }}</a></li>
+          <li><a href="/pages/refund-policy">{{ 'footer.policies.refund' | t }}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__section">
+        <h3 class="footer__heading">{{ 'footer.newsletter.title' | t }}</h3>
+        <p class="footer__newsletter-text">{{ 'footer.newsletter.description' | t }}</p>
+        {% form 'customer', class: 'footer__newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="footer__newsletter-input-group">
+            <input type="email" name="contact[email]" placeholder="{{ 'footer.newsletter.placeholder' | t }}" class="footer__newsletter-input" required>
+            <button type="submit" class="footer__newsletter-button">{{ 'footer.newsletter.subscribe' | t }}</button>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__copyright">
+        <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'footer.copyright.all_rights_reserved' | t }}</p>
+      </div>
+      
+      {% if section.settings.show_social_media %}
+        <div class="footer__social">
+          {% if settings.social_facebook_link != blank %}
+            <a href="{{ settings.social_facebook_link }}" class="footer__social-link" aria-label="Facebook">
+              {% render 'icon-facebook' %}
+            </a>
+          {% endif %}
+          {% if settings.social_instagram_link != blank %}
+            <a href="{{ settings.social_instagram_link }}" class="footer__social-link" aria-label="Instagram">
+              {% render 'icon-instagram' %}
+            </a>
+          {% endif %}
+          {% if settings.social_twitter_link != blank %}
+            <a href="{{ settings.social_twitter_link }}" class="footer__social-link" aria-label="Twitter">
+              {% render 'icon-twitter' %}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_social_media",
+      "label": "Show social media links",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,262 @@
+{% comment %}
+  Main product section with media gallery, variants, and add to cart
+{% endcomment %}
+
+<div class="product-page" data-section-id="{{ section.id }}" data-section-type="main-product">
+  <div class="product-page__container">
+    <div class="product-page__content">
+      <div class="product-page__media">
+        <div class="product-page__gallery" data-product-gallery>
+          {% for media in product.media %}
+            <div class="product-page__media-item" data-media-id="{{ media.id }}">
+              {% case media.media_type %}
+                {% when 'image' %}
+                  <img src="{{ media | image_url: width: 800 }}"
+                       alt="{{ media.alt | escape }}"
+                       class="product-page__image"
+                       loading="{{ forloop.first | ternary: 'eager', 'lazy' }}"
+                       width="{{ media.width }}"
+                       height="{{ media.height }}">
+                {% when 'external_video' %}
+                  {{ media | external_video_tag: class: 'product-page__video' }}
+                {% when 'video' %}
+                  {{ media | video_tag: class: 'product-page__video', controls: true }}
+                {% when 'model' %}
+                  {{ media | model_viewer_tag: class: 'product-page__model' }}
+              {% endcase %}
+            </div>
+          {% endfor %}
+        </div>
+
+        {% if product.media.size > 1 %}
+          <div class="product-page__thumbnails" data-product-thumbnails>
+            {% for media in product.media %}
+              <button class="product-page__thumbnail{% if forloop.first %} product-page__thumbnail--active{% endif %}"
+                      data-media-id="{{ media.id }}"
+                      data-thumbnail>
+                <img src="{{ media | image_url: width: 100 }}"
+                     alt="{{ media.alt | escape }}"
+                     class="product-page__thumbnail-image"
+                     loading="lazy"
+                     width="100"
+                     height="100">
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="product-page__info">
+        <div class="product-page__header">
+          <h1 class="product-page__title">{{ product.title }}</h1>
+          
+          {% if product.vendor %}
+            <p class="product-page__vendor">{{ product.vendor }}</p>
+          {% endif %}
+
+          {% if product.metafields.reviews.rating.value %}
+            <div class="product-page__rating">
+              <div class="product-page__stars" style="--rating: {{ product.metafields.reviews.rating.value }}">
+                <span class="product-page__star">★</span>
+                <span class="product-page__star">★</span>
+                <span class="product-page__star">★</span>
+                <span class="product-page__star">★</span>
+                <span class="product-page__star">★</span>
+              </div>
+              <span class="product-page__rating-count">({{ product.metafields.reviews.rating_count.value }})</span>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="product-page__price">
+          {% render 'price', product: product %}
+        </div>
+
+        {% if product.description != blank %}
+          <div class="product-page__description">
+            {{ product.description }}
+          </div>
+        {% endif %}
+
+        {% form 'product', product, class: 'product-page__form', data-product-form: '' %}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+          {% unless product.has_only_default_variant %}
+            <div class="product-page__variants">
+              {% for option in product.options_with_values %}
+                <div class="product-page__variant-group">
+                  <label class="product-page__variant-label">{{ option.name }}</label>
+                  <div class="product-page__variant-options">
+                    {% for value in option.values %}
+                      <input type="radio"
+                             id="Option{{ option.position }}-{{ forloop.index0 }}"
+                             name="options[{{ option.name | escape }}]"
+                             value="{{ value | escape }}"
+                             {% if option.selected_value == value %}checked{% endif %}
+                             class="product-page__variant-input">
+                      <label for="Option{{ option.position }}-{{ forloop.index0 }}"
+                             class="product-page__variant-option">
+                        {{ value }}
+                      </label>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endunless %}
+
+          <div class="product-page__quantity">
+            <label for="Quantity" class="product-page__quantity-label">{{ 'product.quantity.label' | t }}</label>
+            <div class="product-page__quantity-wrapper">
+              <button type="button" class="product-page__quantity-button" data-quantity-minus>-</button>
+              <input type="number" 
+                     id="Quantity" 
+                     name="quantity" 
+                     value="1" 
+                     min="1" 
+                     class="product-page__quantity-input"
+                     data-quantity-input>
+              <button type="button" class="product-page__quantity-button" data-quantity-plus>+</button>
+            </div>
+          </div>
+
+          <div class="product-page__actions">
+            <button type="submit" 
+                    class="product-page__add-to-cart"
+                    {% unless product.available %}disabled{% endunless %}
+                    data-add-to-cart>
+              {% if product.available %}
+                {{ 'product.add_to_cart' | t }}
+              {% else %}
+                {{ 'product.sold_out' | t }}
+              {% endif %}
+            </button>
+
+            {% if section.settings.enable_dynamic_checkout %}
+              {{ form | payment_button }}
+            {% endif %}
+          </div>
+        {% endform %}
+
+        {% if product.metafields.custom.release_year or product.metafields.custom.language %}
+          <div class="product-page__meta">
+            {% if product.metafields.custom.release_year %}
+              <p><strong>{{ 'product.release_year' | t }}:</strong> {{ product.metafields.custom.release_year.value }}</p>
+            {% endif %}
+            {% if product.metafields.custom.language %}
+              <p><strong>{{ 'product.language' | t }}:</strong> {{ product.metafields.custom.language.value }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main Product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_info",
+      "default": true,
+      "label": "Enable sticky product info"
+    },
+    {
+      "type": "select",
+      "id": "media_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "large",
+      "label": "Media size"
+    },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "options": [
+        {
+          "value": "stacked",
+          "label": "Stacked"
+        },
+        {
+          "value": "thumbnails",
+          "label": "Thumbnails"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
+      ],
+      "default": "stacked",
+      "label": "Gallery layout"
+    },
+    {
+      "type": "select",
+      "id": "mobile_thumbnails",
+      "options": [
+        {
+          "value": "columns",
+          "label": "Columns"
+        },
+        {
+          "value": "hide",
+          "label": "Hide"
+        }
+      ],
+      "default": "columns",
+      "label": "Mobile thumbnails"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_variants",
+      "default": false,
+      "label": "Hide variant labels"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_looping",
+      "default": false,
+      "label": "Enable video looping"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_dynamic_checkout",
+      "default": true,
+      "label": "Enable dynamic checkout buttons"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,138 @@
+{% comment %} path: sections/promotions.liquid {% endcomment %}
+{% comment %}
+  Promotions section with configurable promotional cards
+{% endcomment %}
+
+<style>
+  /* 轻量内联样式，确保列数设置立即生效；如已在 theme.css 写过可移除此块 */
+  .promotions__grid {
+    display: grid;
+    gap: var(--promotions-gap, 1rem);
+    grid-template-columns: repeat(var(--cols-m, 1), minmax(0, 1fr));
+  }
+  @media (min-width: 990px) {
+    .promotions__grid {
+      grid-template-columns: repeat(var(--cols-d, 2), minmax(0, 1fr));
+    }
+  }
+  .promotions__card { border-radius: var(--radius-md, 12px); overflow: hidden; }
+  .promotions__image { display:block; width:100%; height:auto; }
+  .promotions__button { display:inline-block; margin-top:.5rem; }
+</style>
+
+<div class="promotions promotions--layout-{{ section.settings.layout }}"
+     data-section-id="{{ section.id }}" data-section-type="promotions">
+  <div class="promotions__container">
+    {% if section.settings.heading != blank %}
+      <h2 class="promotions__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.subheading != blank %}
+      <p class="promotions__subheading">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <div class="promotions__grid"
+         style="--cols-d: {{ section.settings.columns_desktop }}; --cols-m: {{ section.settings.columns_mobile }};">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'promotion' %}
+            <div class="promotions__item" {{ block.shopify_attributes }}>
+              <div class="promotions__card">
+                {% if block.settings.image %}
+                  <div class="promotions__image-wrapper">
+                    {{ block.settings.image
+                      | image_url: width: 800
+                      | image_tag:
+                        loading: 'lazy',
+                        class: 'promotions__image',
+                        alt: block.settings.heading }}
+                  </div>
+                {% endif %}
+
+                <div class="promotions__content">
+                  {% if block.settings.heading != blank %}
+                    <h3 class="promotions__card-heading">{{ block.settings.heading }}</h3>
+                  {% endif %}
+
+                  {% if block.settings.text != blank %}
+                    <div class="promotions__text">{{ block.settings.text }}</div>
+                  {% endif %}
+
+                  {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+                    <a href="{{ block.settings.button_link }}" class="promotions__button">
+                      {{ block.settings.button_label }}
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Promotions",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "hero", "label": "Hero" }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promotion",
+      "name": "Promotion",
+      "limit": 12,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button_label", "label": "Button label" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promotions",
+      "blocks": [
+        { "type": "promotion" },
+        { "type": "promotion" }
+      ],
+      "settings": {
+        "columns_desktop": 2,
+        "columns_mobile": 1
+      }
+    }
+  ]
+}
+{% endschema %}

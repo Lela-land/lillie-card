@@ -1,0 +1,114 @@
+{% comment %}
+  Featured collections section displaying collection cards
+{% endcomment %}
+
+<div class="featured-collections" data-section-id="{{ section.id }}" data-section-type="featured-collections">
+  <div class="featured-collections__container">
+    {% if section.settings.heading != blank %}
+      <h2 class="featured-collections__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.subheading != blank %}
+      <p class="featured-collections__subheading">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <div class="featured-collections__grid">
+      {% assign collections_to_show = section.settings.collections_to_show | default: 6 %}
+      {% assign featured_collections = collections | where: 'featured', true | limit: collections_to_show %}
+      
+      {% for collection in featured_collections %}
+        <div class="featured-collections__item">
+          <a href="{{ collection.url }}" class="featured-collections__link">
+            <div class="featured-collections__image-wrapper">
+              {% if collection.image %}
+                <img src="{{ collection.image | image_url: width: 400 }}"
+                     alt="{{ collection.image.alt | escape }}"
+                     class="featured-collections__image"
+                     loading="lazy"
+                     width="{{ collection.image.width }}"
+                     height="{{ collection.image.height }}">
+              {% else %}
+                <div class="featured-collections__image-placeholder">
+                  {{ 'collection.no_image' | t }}
+                </div>
+              {% endif %}
+            </div>
+            
+            <div class="featured-collections__content">
+              <h3 class="featured-collections__title">{{ collection.title }}</h3>
+              
+              {% if section.settings.show_collection_description and collection.description != blank %}
+                <p class="featured-collections__description">{{ collection.description | strip_html | truncate: 100 }}</p>
+              {% endif %}
+              
+              <p class="featured-collections__count">{{ 'collection.product_count' | t: count: collection.products_count }}</p>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured Collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured Collections"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "range",
+      "id": "collections_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6,
+      "label": "Number of collections to show"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "default": true,
+      "label": "Show collection image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "default": false,
+      "label": "Show collection description"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "label": "Columns on mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collections"
+    }
+  ]
+}
+{% endschema %}
